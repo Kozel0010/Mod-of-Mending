@@ -29,6 +29,7 @@ import top.outlands.mod_of_mending.transformer.futuremc.CoreTransformerTransform
 import top.outlands.mod_of_mending.transformer.ic2ce.Ic2cExtrasLoadingPluginTransformer;
 import top.outlands.mod_of_mending.transformer.integrated_proxy.MixinLoaderTransformer;
 import top.outlands.mod_of_mending.transformer.invtweaks.InvTweaksHandlerShortcutsTransformer;
+import top.outlands.mod_of_mending.transformer.jecharacters.JeiSearchTransformer;
 import top.outlands.mod_of_mending.transformer.journeymap.FileHandlerTransformer;
 import top.outlands.mod_of_mending.transformer.journeymap.ThemeLoaderTransformer;
 import top.outlands.mod_of_mending.transformer.journeymap.VersionCheck$1Transformer;
@@ -81,6 +82,8 @@ import top.outlands.foundation.boot.ActualClassLoader;
 
 public class TransformerHelper {
     public static void registerTransformers() {
+        TransformerDelegate.registerExplicitTransformer(
+                new JeiSearchTransformer(), "me.towdium.jecharacters.transform.transformers.TransformerJei");
 
         if (ModOfMendingConfig.modPatchConfig.enableEnderCore) {
             TransformerDelegate.registerExplicitTransformer(
